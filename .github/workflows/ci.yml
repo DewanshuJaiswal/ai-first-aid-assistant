@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  # --------------------------------------------------------------------------
+  # Frontend: type-check + production build
+  # --------------------------------------------------------------------------
+  frontend:
+    name: Frontend (build + typecheck)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package.json
+      - run: npm install
+      - run: npm run build
+
+  # --------------------------------------------------------------------------
+  # API: install + smoke-test triage engine and tree integrity
+  # --------------------------------------------------------------------------
+  api:
+    name: API (install + smoke tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: api/package.json
+      - run: npm install
+      - name: Validate triage trees + classification
+        run: node ../scripts/ci/validate.mjs
+
+  # --------------------------------------------------------------------------
+  # AI service: install deps + verify chunker + import sanity
+  # --------------------------------------------------------------------------
+  ai-service:
+    name: AI service (chunker + imports)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify chunker on starter protocols
+        run: |
+          python -c "
+          import sys, glob
+          sys.path.insert(0, '.')
+          from scripts.chunker import chunk_markdown
+          total = 0
+          for f in glob.glob('data/protocols/*.md'):
+              total += len(chunk_markdown(open(f).read(), f))
+          assert total > 50, f'expected >50 chunks, got {total}'
+          print('chunker OK, total chunks =', total)
+          "
+
+  # --------------------------------------------------------------------------
+  # Docker: ensure all images build
+  # --------------------------------------------------------------------------
+  docker-build:
+    name: Docker build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API image
+        run: docker build -t efa-api ./api
+      - name: Build AI service image
+        run: docker build -t efa-ai-service ./ai-service
+      - name: Build frontend image
+        run: docker build -t efa-frontend ./frontend

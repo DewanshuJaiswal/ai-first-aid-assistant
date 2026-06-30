@@ -1,0 +1,41 @@
+{
+  "title": "Poisoning",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "Is the person unconscious, struggling to breathe, or having a seizure?",
+      "severity": "red",
+      "yes": { "next": "critical", "label": "Yes" },
+      "no": { "next": "q2", "label": "No, conscious" }
+    },
+    "critical": {
+      "instruction": "Call 102/108/112 now. If not breathing normally, start CPR (use compression-only CPR if a chemical is around the mouth). If breathing, place in the recovery position. Keep any containers or labels to show medical staff.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "q2": {
+      "question": "How was the person exposed to the poison?",
+      "severity": "yellow",
+      "options": [
+        { "value": "swallowed", "label": "Swallowed", "next": "swallowed" },
+        { "value": "inhaled", "label": "Inhaled fumes/gas", "next": "inhaled" },
+        { "value": "skin", "label": "Skin or eye contact", "next": "skin" }
+      ]
+    },
+    "swallowed": {
+      "instruction": "Call 102/108/112 or poison control 1800-116-117. Do NOT make the person vomit. Do not give anything by mouth unless a professional advises it. Keep the container/label. Watch their breathing and consciousness.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "inhaled": {
+      "instruction": "Get the person into fresh air immediately, but only if it is safe for you. Open windows and doors. Do not enter a contaminated space without protection. Call 102/108/112 and monitor breathing.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "skin": {
+      "instruction": "Remove contaminated clothing and rinse the skin with running water for at least 20 minutes. For eyes, rinse the open eye gently with clean water for 15-20 minutes. Call 102/108/112 or poison control 1800-116-117 for advice.",
+      "severity": "yellow",
+      "is_terminal": true
+    }
+  }
+}

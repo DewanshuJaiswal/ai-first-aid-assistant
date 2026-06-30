@@ -1,0 +1,33 @@
+{
+  "title": "Fracture / Broken Bone",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "Is there a head, neck, back, or hip injury, a bone through the skin, or severe deformity?",
+      "severity": "red",
+      "yes": { "next": "severe", "label": "Yes" },
+      "no": { "next": "q2", "label": "No" }
+    },
+    "severe": {
+      "instruction": "Call 102/108/112 now. Do NOT move the person unless they are in danger, especially with a suspected spinal injury - keep the head, neck, and spine still and aligned. Cover any open wound and control bleeding around (not on) protruding bone.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "q2": {
+      "question": "Can the person move and bear weight on the injured part with only mild pain?",
+      "severity": "yellow",
+      "yes": { "next": "sprain", "label": "Yes, mild" },
+      "no": { "next": "support", "label": "No, painful/can't move" }
+    },
+    "sprain": {
+      "instruction": "Likely a sprain or minor injury. Follow RICE: Rest, Ice (wrapped, 20 minutes), Compression with a bandage, Elevation. Seek medical assessment if pain or swelling is severe or does not improve.",
+      "severity": "green",
+      "is_terminal": true
+    },
+    "support": {
+      "instruction": "Keep the person still and support the injured limb in the position found using cushions or rolled clothing. Do not try to straighten it. Apply a cold pack wrapped in cloth. Arrange transport to hospital and do not give food or drink in case surgery is needed.",
+      "severity": "yellow",
+      "is_terminal": true
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Allergic Reaction",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "Does the person have swelling of the face/lips/tongue/throat, difficulty breathing, or feel faint?",
+      "severity": "red",
+      "yes": { "next": "epipen", "label": "Yes (severe)" },
+      "no": { "next": "mild", "label": "No (mild rash/itch)" }
+    },
+    "epipen": {
+      "instruction": "This is anaphylaxis. Call 102/108/112 now. If an adrenaline auto-injector (EpiPen) is available, use it immediately into the outer mid-thigh and note the time.",
+      "severity": "red",
+      "options": [{ "value": "next", "label": "Next", "next": "position" }]
+    },
+    "position": {
+      "instruction": "Help them sit up if struggling to breathe, or lie down with legs raised if faint (left side if pregnant). Do not let them stand or walk. If no improvement after 5 minutes and a second injector is available, give another dose. Be ready to start CPR.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "mild": {
+      "instruction": "For a mild reaction (localised rash or itching, no breathing or swelling problems), remove the trigger if known, and monitor closely. Antihistamines may help if the person normally uses them. If any swelling of the face/throat or breathing difficulty develops, call 102/108/112 immediately.",
+      "severity": "yellow",
+      "is_terminal": true
+    }
+  }
+}

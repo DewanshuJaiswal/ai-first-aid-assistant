@@ -1,0 +1,33 @@
+{
+  "title": "Drowning",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "Is the person still in the water?",
+      "severity": "red",
+      "yes": { "next": "rescue", "label": "Yes" },
+      "no": { "next": "q2", "label": "No, out of water" }
+    },
+    "rescue": {
+      "instruction": "Call 102/108/112. Do NOT enter the water unless trained and safe. Reach with a pole or branch, throw a rope or floating object, or use a boat. Many rescuers drown - protect yourself first.",
+      "severity": "red",
+      "options": [{ "value": "next", "label": "Person is out now", "next": "q2" }]
+    },
+    "q2": {
+      "question": "Is the person breathing normally?",
+      "severity": "red",
+      "yes": { "next": "recovery", "label": "Yes" },
+      "no": { "next": "cpr", "label": "No" }
+    },
+    "cpr": {
+      "instruction": "Call 102/108/112. Give 5 initial rescue breaths if trained, then start CPR (30 compressions to 2 breaths; compression-only if untrained). Continue until breathing returns or help arrives. Support the head/neck if a diving injury is possible.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "recovery": {
+      "instruction": "Place the person on their side in the recovery position to let water drain and keep the airway clear. Remove wet clothing and keep them warm to prevent hypothermia. They must still go to hospital, as problems can appear hours later.",
+      "severity": "red",
+      "is_terminal": true
+    }
+  }
+}

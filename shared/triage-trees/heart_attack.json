@@ -1,0 +1,38 @@
+{
+  "title": "Heart Attack",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "Is the person unresponsive and not breathing normally?",
+      "severity": "red",
+      "yes": { "next": "cpr", "label": "Yes" },
+      "no": { "next": "q2", "label": "No, conscious" }
+    },
+    "cpr": {
+      "instruction": "Call 102/108/112 now and start CPR: push hard and fast in the center of the chest, 100-120 per minute. Use an AED as soon as one is available. Continue until help arrives.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "q2": {
+      "question": "Do they have chest pain or pressure (possibly spreading to arm, jaw, or back) with sweating, nausea, or breathlessness?",
+      "severity": "yellow",
+      "yes": { "next": "rest", "label": "Yes" },
+      "no": { "next": "monitor", "label": "No / unsure" }
+    },
+    "rest": {
+      "instruction": "Call 102/108/112 immediately. Sit the person down and keep them calm and still (sitting on the floor leaning back, knees bent, eases the heart). Loosen tight clothing. Be ready to start CPR if they collapse.",
+      "severity": "red",
+      "options": [{ "value": "aspirin", "label": "Next", "next": "aspirin" }]
+    },
+    "aspirin": {
+      "instruction": "If the person is conscious, can swallow, and is not allergic to aspirin, they may slowly chew one adult aspirin (about 300 mg) while waiting. Do not delay the ambulance to find it, and never give aspirin to a child. Keep monitoring them.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "monitor": {
+      "instruction": "If you are unsure but the person feels unwell, keep them resting and calm and monitor them closely. If chest pain, breathlessness, or other warning signs appear, call 102/108/112 immediately.",
+      "severity": "yellow",
+      "is_terminal": true
+    }
+  }
+}

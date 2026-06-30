@@ -1,0 +1,33 @@
+{
+  "title": "Burns",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "Is the burn caused by chemicals or electricity, or is the person having trouble breathing?",
+      "severity": "red",
+      "yes": { "next": "special", "label": "Yes" },
+      "no": { "next": "q2", "label": "No, heat/scald" }
+    },
+    "special": {
+      "instruction": "Call 102/108/112 now. For electrical burns, switch off the power before touching the person. For chemical burns, brush off dry powder and rinse with running water for at least 20 minutes. Remove contaminated clothing carefully.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "q2": {
+      "question": "Is the burn larger than the person's palm, deep, or on the face, hands, feet, or genitals?",
+      "severity": "yellow",
+      "yes": { "next": "major", "label": "Yes" },
+      "no": { "next": "minor", "label": "No, small/shallow" }
+    },
+    "major": {
+      "instruction": "Call 102/108/112. Cool the burn under cool running water for at least 20 minutes. Remove tight items (rings, watches) before swelling. Cover loosely with cling film or a clean non-fluffy dressing. Keep the person warm and watch for shock.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "minor": {
+      "instruction": "Cool under cool running water for at least 20 minutes. Do not use ice, butter, or toothpaste. Cover loosely with cling film or a clean dressing. Do not burst blisters. Seek medical care if it worsens or shows signs of infection.",
+      "severity": "yellow",
+      "is_terminal": true
+    }
+  }
+}

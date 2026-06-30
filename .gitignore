@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+**/node_modules/
+.pnp
+.pnp.js
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Vector index (rebuilt by build_index.py; keep dir, ignore contents)
+ai-service/data/chroma_index/*
+!ai-service/data/chroma_index/.gitkeep
+
+# Uploaded images (runtime, ephemeral)
+ai-service/data/uploads/*
+!ai-service/data/uploads/.gitkeep
+api/uploads/*
+!api/uploads/.gitkeep
+
+# Official protocol PDFs (user-supplied; starter .md content is committed)
+ai-service/data/protocols/*.pdf
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+*.pid
+
+# Models cache (downloaded at runtime)
+.cache/
+models/

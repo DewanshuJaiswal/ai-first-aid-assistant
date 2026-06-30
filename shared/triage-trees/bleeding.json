@@ -1,0 +1,38 @@
+{
+  "title": "Severe Bleeding",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "Is the bleeding heavy - spurting, soaking through cloth, or not stopping?",
+      "severity": "yellow",
+      "yes": { "next": "q2", "label": "Yes, heavy" },
+      "no": { "next": "minor", "label": "No, minor" }
+    },
+    "minor": {
+      "instruction": "Clean the wound with running water, apply a clean dressing with gentle pressure, and cover it. Watch for signs of infection. Seek medical care if it is deep or does not stop.",
+      "severity": "green",
+      "is_terminal": true
+    },
+    "q2": {
+      "question": "Is there an object embedded in the wound?",
+      "severity": "red",
+      "yes": { "next": "embedded", "label": "Yes, embedded object" },
+      "no": { "next": "pressure", "label": "No object" }
+    },
+    "embedded": {
+      "instruction": "Call 102/108/112. Do NOT remove the object. Apply pressure on either side of it and build padding around it to hold it still. Keep the person still and treat for shock.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "pressure": {
+      "instruction": "Call 102/108/112. Apply firm direct pressure on the wound with a clean cloth or dressing. If blood soaks through, add more on top - do not remove the first layer. Help the person lie down.",
+      "severity": "red",
+      "options": [{ "value": "next", "label": "Bleeding not stopping (limb)", "next": "tourniquet" }]
+    },
+    "tourniquet": {
+      "instruction": "For catastrophic limb bleeding that direct pressure cannot stop, apply a tourniquet 5-7 cm above the wound (not on a joint), tighten until bleeding stops, and note the time. Keep the person warm and monitor for shock until help arrives.",
+      "severity": "red",
+      "is_terminal": true
+    }
+  }
+}

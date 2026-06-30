@@ -1,0 +1,129 @@
+name: emergency-first-aid-assistant
+
+services:
+  # --------------------------------------------------------------------------
+  # PostgreSQL: sessions, messages, triage state, audit logs.
+  # Schema auto-applied on first boot via /docker-entrypoint-initdb.d.
+  # --------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: efa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-firstaid}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-firstaid_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-firstaid}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./api/src/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./api/src/db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-firstaid} -d ${POSTGRES_DB:-firstaid}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # --------------------------------------------------------------------------
+  # Ollama: local LLM runtime. Pull models via scripts/setup.sh after start.
+  # --------------------------------------------------------------------------
+  ollama:
+    image: ollama/ollama:latest
+    container_name: efa-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # --------------------------------------------------------------------------
+  # Python FastAPI AI service: RAG pipeline, STT, TTS, image analysis.
+  # --------------------------------------------------------------------------
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: efa-ai-service
+    restart: unless-stopped
+    environment:
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1:8b}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-all-MiniLM-L6-v2}
+      CHROMA_PATH: ${CHROMA_PATH:-/app/data/chroma_index}
+      PROTOCOLS_PATH: ${PROTOCOLS_PATH:-/app/data/protocols}
+      UPLOADS_PATH: ${UPLOADS_PATH:-/app/data/uploads}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ai-service/app:/app/app
+      - ./ai-service/scripts:/app/scripts
+      - ./ai-service/data:/app/data
+      - hf_cache:/root/.cache/huggingface
+    depends_on:
+      ollama:
+        condition: service_started
+
+  # --------------------------------------------------------------------------
+  # Node.js Express API: REST gateway, sessions, triage engine, guardrails.
+  # --------------------------------------------------------------------------
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: efa-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      API_PORT: ${API_PORT:-3001}
+      POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_USER: ${POSTGRES_USER:-firstaid}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-firstaid_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-firstaid}
+      AI_SERVICE_URL: ${AI_SERVICE_URL:-http://ai-service:8000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./api/src:/app/src
+      - ./shared:/app/shared
+      - api_uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+
+  # --------------------------------------------------------------------------
+  # React + Vite frontend (dev server).
+  # --------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: efa-frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:3001/api/v1}
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - ./frontend/index.html:/app/index.html
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  ollama_models:
+  hf_cache:
+  api_uploads:

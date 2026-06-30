@@ -1,0 +1,32 @@
+{
+  "title": "Snake Bite",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "Is the person unconscious or having difficulty breathing?",
+      "severity": "red",
+      "yes": { "next": "critical", "label": "Yes" },
+      "no": { "next": "calm", "label": "No, conscious" }
+    },
+    "critical": {
+      "instruction": "Call 102/108/112 now and get to a hospital with antivenom urgently. If not breathing normally, begin CPR and continue until help arrives.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "calm": {
+      "instruction": "Call 102/108/112. Move the person away from the snake - do not try to catch or kill it. Keep them as calm and still as possible; movement spreads venom faster. Remove rings, watches, and tight items near the bite.",
+      "severity": "red",
+      "options": [{ "value": "next", "label": "Next", "next": "immobilise" }]
+    },
+    "immobilise": {
+      "instruction": "Keep the bitten limb still and at or below heart level. For a limb bite, apply a broad firm pressure bandage from the bite upward (snug like for a sprain, not cutting off circulation) and splint it. Note the time of the bite and any symptoms.",
+      "severity": "red",
+      "options": [{ "value": "next", "label": "Next", "next": "transport" }]
+    },
+    "transport": {
+      "instruction": "Get the person to hospital quickly, keeping them calm and the limb immobilised. Carry them if possible rather than letting them walk. Do NOT cut the wound, suck out venom, apply ice, or give alcohol. Do not waste time identifying the snake.",
+      "severity": "red",
+      "is_terminal": true
+    }
+  }
+}

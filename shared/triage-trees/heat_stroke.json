@@ -1,0 +1,38 @@
+{
+  "title": "Heat Stroke",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "After heat exposure, does the person have very hot skin, confusion, slurred speech, seizures, or loss of consciousness?",
+      "severity": "red",
+      "yes": { "next": "cool", "label": "Yes (heat stroke)" },
+      "no": { "next": "q2", "label": "No" }
+    },
+    "cool": {
+      "instruction": "This is heat stroke - call 102/108/112 now. Move the person to a cool, shaded place and remove excess clothing. Cool them rapidly: spray/sponge with cool water and fan, and place cold packs on the neck, armpits, and groin. Keep cooling until help arrives.",
+      "severity": "red",
+      "options": [{ "value": "next", "label": "Next", "next": "monitor" }]
+    },
+    "monitor": {
+      "instruction": "Keep monitoring breathing and responsiveness. If fully conscious, give small sips of cool water (not if drowsy or vomiting). If they become unresponsive and stop breathing normally, begin CPR.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "q2": {
+      "question": "Do they have heavy sweating, weakness, dizziness, or headache (heat exhaustion)?",
+      "severity": "yellow",
+      "yes": { "next": "exhaustion", "label": "Yes" },
+      "no": { "next": "ok", "label": "No" }
+    },
+    "exhaustion": {
+      "instruction": "Move the person to a cool place, have them lie down and rest, give sips of water, and cool the skin with a damp cloth and fanning. If they do not improve within 30 minutes or get worse (confusion, very hot skin), treat as heat stroke and call 102/108/112.",
+      "severity": "yellow",
+      "is_terminal": true
+    },
+    "ok": {
+      "instruction": "Have the person rest in a cool place and drink water. Keep watching them - if heat exhaustion or heat stroke signs develop, act immediately and call for help if severe.",
+      "severity": "green",
+      "is_terminal": true
+    }
+  }
+}

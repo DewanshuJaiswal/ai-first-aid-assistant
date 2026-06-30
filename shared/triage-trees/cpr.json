@@ -1,0 +1,43 @@
+{
+  "title": "CPR / Unconscious Person",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "Is the person responding when you tap their shoulders and shout?",
+      "severity": "red",
+      "yes": { "next": "responsive", "label": "Yes, responding" },
+      "no": { "next": "q2", "label": "No response" }
+    },
+    "responsive": {
+      "instruction": "They are conscious. Keep them comfortable, look for any injury or cause, and monitor them. If their condition worsens or they stop responding, call 102/108/112 and start this flow again.",
+      "severity": "yellow",
+      "is_terminal": true
+    },
+    "q2": {
+      "question": "Call 102/108/112 now (or ask someone to). Is the person breathing normally? (Look, listen, feel for up to 10 seconds. Gasping is NOT normal.)",
+      "severity": "red",
+      "yes": { "next": "recovery", "label": "Yes, breathing" },
+      "no": { "next": "compressions", "label": "No / only gasping" }
+    },
+    "recovery": {
+      "instruction": "Place them on their side in the recovery position, keep the airway open, and monitor breathing continuously until help arrives.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "compressions": {
+      "instruction": "Begin CPR. Push hard and fast in the center of the chest: at least 5 cm deep, 100-120 per minute. Give 30 compressions.",
+      "severity": "red",
+      "options": [{ "value": "next", "label": "Next", "next": "breaths" }]
+    },
+    "breaths": {
+      "instruction": "If trained and willing, give 2 rescue breaths (head tilt, chin lift, pinch nose, watch chest rise). If not, continue compressions only. Then continue 30:2 cycles without stopping.",
+      "severity": "red",
+      "options": [{ "value": "aed", "label": "AED available?", "next": "aed" }]
+    },
+    "aed": {
+      "instruction": "Turn on the AED and follow its spoken instructions. Attach pads to the bare chest. Do not touch the person during analysis or shock. Resume compressions immediately after. Continue until help arrives or the person breathes normally.",
+      "severity": "red",
+      "is_terminal": true
+    }
+  }
+}

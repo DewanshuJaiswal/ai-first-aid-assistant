@@ -1,0 +1,38 @@
+{
+  "title": "Choking",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "Is the person able to cough, speak, or breathe?",
+      "severity": "yellow",
+      "yes": { "next": "mild_cough", "label": "Yes" },
+      "no": { "next": "q2", "label": "No" }
+    },
+    "mild_cough": {
+      "instruction": "The airway is only partly blocked. Encourage the person to keep coughing forcefully. Stay with them and do not slap their back. If it gets worse and they cannot breathe, act immediately.",
+      "severity": "yellow",
+      "is_terminal": true
+    },
+    "q2": {
+      "question": "Is the person conscious (awake and responding)?",
+      "severity": "red",
+      "yes": { "next": "back_blows", "label": "Yes, conscious" },
+      "no": { "next": "unconscious", "label": "No, unconscious" }
+    },
+    "back_blows": {
+      "instruction": "Call 102/108/112 now. Lean the person forward and give up to 5 sharp back blows between the shoulder blades with the heel of your hand. Check after each blow.",
+      "severity": "red",
+      "options": [{ "value": "next", "label": "Cleared? / Next step", "next": "abdominal" }]
+    },
+    "abdominal": {
+      "instruction": "If still choking, stand behind them, place a fist above the navel, grasp with the other hand and give up to 5 sharp inward-and-upward abdominal thrusts. Alternate 5 back blows and 5 thrusts until cleared. (Not for infants under 1 or pregnant people.)",
+      "severity": "red",
+      "options": [{ "value": "continue", "label": "Still choking", "next": "unconscious" }]
+    },
+    "unconscious": {
+      "instruction": "Call 102/108/112 immediately if not already done. Lower the person to the ground and begin CPR (chest compressions). Check the mouth for a visible object before breaths. Continue until help arrives.",
+      "severity": "red",
+      "is_terminal": true
+    }
+  }
+}

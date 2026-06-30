@@ -1,0 +1,38 @@
+{
+  "title": "Seizure",
+  "start": "q1",
+  "nodes": {
+    "q1": {
+      "question": "Is the person currently having a seizure (jerking / convulsing)?",
+      "severity": "yellow",
+      "yes": { "next": "protect", "label": "Yes, right now" },
+      "no": { "next": "after", "label": "No, it stopped" }
+    },
+    "protect": {
+      "instruction": "Note the time it started. Do NOT restrain them or put anything in their mouth. Move hard or sharp objects away, and cushion their head with something soft. Loosen anything tight around the neck.",
+      "severity": "yellow",
+      "options": [{ "value": "time", "label": "Next", "next": "q2" }]
+    },
+    "q2": {
+      "question": "Has the seizure lasted more than 5 minutes, repeated, or is the person injured, pregnant, diabetic, or is this their first seizure?",
+      "severity": "yellow",
+      "yes": { "next": "call", "label": "Yes" },
+      "no": { "next": "wait", "label": "No" }
+    },
+    "call": {
+      "instruction": "Call 102/108/112 immediately. Keep protecting the person from injury and time the seizure. When the jerking stops, roll them onto their side (recovery position) and monitor breathing.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "wait": {
+      "instruction": "Stay with them and keep timing. When the jerking stops, gently roll them onto their side in the recovery position to keep the airway clear. Reassure them as they recover and check for injuries.",
+      "severity": "yellow",
+      "is_terminal": true
+    },
+    "after": {
+      "instruction": "Place the person on their side in the recovery position. They may be confused or tired - stay with them, reassure them, and do not give food or drink until fully alert. If they do not wake, have trouble breathing, or another seizure starts, call 102/108/112.",
+      "severity": "yellow",
+      "is_terminal": true
+    }
+  }
+}

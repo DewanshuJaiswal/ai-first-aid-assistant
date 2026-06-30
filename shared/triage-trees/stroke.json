@@ -1,0 +1,34 @@
+{
+  "title": "Stroke (FAST)",
+  "start": "face",
+  "nodes": {
+    "face": {
+      "question": "FACE: Ask the person to smile. Does one side of the face droop?",
+      "severity": "yellow",
+      "yes": { "next": "call", "label": "Yes, droops" },
+      "no": { "next": "arms", "label": "No" }
+    },
+    "arms": {
+      "question": "ARMS: Ask them to raise both arms. Does one arm drift down or cannot be raised?",
+      "severity": "yellow",
+      "yes": { "next": "call", "label": "Yes, one drifts" },
+      "no": { "next": "speech", "label": "No" }
+    },
+    "speech": {
+      "question": "SPEECH: Ask them to repeat a simple sentence. Is speech slurred or strange?",
+      "severity": "yellow",
+      "yes": { "next": "call", "label": "Yes, slurred" },
+      "no": { "next": "none", "label": "No" }
+    },
+    "call": {
+      "instruction": "TIME to call 102/108/112 immediately - this may be a stroke. Note the time symptoms started. Help the person sit or lie with head and shoulders slightly raised. Do NOT give food, drink, or medication. Monitor and be ready to do CPR if they stop breathing normally.",
+      "severity": "red",
+      "is_terminal": true
+    },
+    "none": {
+      "instruction": "No clear FAST signs right now, but if you saw any sudden weakness, numbness, confusion, vision loss, severe headache, or loss of balance, still call 102/108/112. When in doubt, call. Keep monitoring the person.",
+      "severity": "yellow",
+      "is_terminal": true
+    }
+  }
+}
